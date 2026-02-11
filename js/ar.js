@@ -46,6 +46,140 @@ AFRAME.registerComponent('normalize-model', {
     }
 });
 
+// ===========================
+// Custom A-Frame component: gesture-rotate
+// One finger drag on screen = rotate model on Y axis
+// ===========================
+AFRAME.registerComponent('gesture-rotate', {
+    schema: {
+        speed: { type: 'number', default: 3 }
+    },
+
+    init: function () {
+        this.isMarkerVisible = false;
+        this.lastX = 0;
+        this.currentRotationY = 0;
+
+        // Track marker visibility
+        this.el.closest('a-marker').addEventListener('markerFound', () => {
+            this.isMarkerVisible = true;
+        });
+        this.el.closest('a-marker').addEventListener('markerLost', () => {
+            this.isMarkerVisible = false;
+        });
+
+        // Touch handlers on the canvas
+        const canvas = this.el.sceneEl.canvas;
+
+        this.onTouchStart = (e) => {
+            if (e.touches.length === 1 && this.isMarkerVisible) {
+                this.lastX = e.touches[0].clientX;
+            }
+        };
+
+        this.onTouchMove = (e) => {
+            if (e.touches.length === 1 && this.isMarkerVisible) {
+                const deltaX = e.touches[0].clientX - this.lastX;
+                this.lastX = e.touches[0].clientX;
+                this.currentRotationY += deltaX * this.data.speed;
+                this.el.setAttribute('rotation', `0 ${this.currentRotationY} 0`);
+            }
+        };
+
+        // Wait for canvas to be ready
+        if (canvas) {
+            this._attachListeners(canvas);
+        } else {
+            this.el.sceneEl.addEventListener('render-target-loaded', () => {
+                this._attachListeners(this.el.sceneEl.canvas);
+            });
+        }
+    },
+
+    _attachListeners: function (canvas) {
+        canvas.addEventListener('touchstart', this.onTouchStart, { passive: true });
+        canvas.addEventListener('touchmove', this.onTouchMove, { passive: true });
+    }
+});
+
+// ===========================
+// Custom A-Frame component: gesture-scale
+// Two finger pinch on screen = scale model up/down
+// ===========================
+AFRAME.registerComponent('gesture-scale', {
+    schema: {
+        minScale: { type: 'number', default: 0.3 },
+        maxScale: { type: 'number', default: 5 }
+    },
+
+    init: function () {
+        this.isMarkerVisible = false;
+        this.lastDistance = 0;
+        this.scaleFactor = 1;
+        this.initialScale = null;
+
+        // Track marker visibility
+        this.el.closest('a-marker').addEventListener('markerFound', () => {
+            this.isMarkerVisible = true;
+            // Capture current scale as base (after normalize-model sets it)
+            if (!this.initialScale) {
+                const s = this.el.getAttribute('scale');
+                this.initialScale = { x: s.x, y: s.y, z: s.z };
+            }
+        });
+        this.el.closest('a-marker').addEventListener('markerLost', () => {
+            this.isMarkerVisible = false;
+        });
+
+        this.onTouchMove = (e) => {
+            if (e.touches.length === 2 && this.isMarkerVisible && this.initialScale) {
+                e.preventDefault();
+
+                // Calculate distance between two fingers
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (this.lastDistance > 0) {
+                    const delta = distance / this.lastDistance;
+                    this.scaleFactor *= delta;
+                    this.scaleFactor = Math.max(this.data.minScale, Math.min(this.data.maxScale, this.scaleFactor));
+
+                    const newScale = {
+                        x: this.initialScale.x * this.scaleFactor,
+                        y: this.initialScale.y * this.scaleFactor,
+                        z: this.initialScale.z * this.scaleFactor
+                    };
+                    this.el.setAttribute('scale', `${newScale.x} ${newScale.y} ${newScale.z}`);
+                }
+
+                this.lastDistance = distance;
+            }
+        };
+
+        this.onTouchEnd = (e) => {
+            if (e.touches.length < 2) {
+                this.lastDistance = 0;
+            }
+        };
+
+        // Wait for canvas to be ready
+        const canvas = this.el.sceneEl.canvas;
+        if (canvas) {
+            this._attachListeners(canvas);
+        } else {
+            this.el.sceneEl.addEventListener('render-target-loaded', () => {
+                this._attachListeners(this.el.sceneEl.canvas);
+            });
+        }
+    },
+
+    _attachListeners: function (canvas) {
+        canvas.addEventListener('touchmove', this.onTouchMove, { passive: false });
+        canvas.addEventListener('touchend', this.onTouchEnd, { passive: true });
+    }
+});
+
 // Site data for info panel
 const siteData = {
     'ad-deir': {
