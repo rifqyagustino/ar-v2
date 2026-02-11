@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jelajahi situs-situs bersejarah dunia dalam Augmented Reality. Scan marker dan lihat model 3D langsung dari browser Anda." />
+  <title>AR Situs Bersejarah Dunia</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Background ambient glow -->
+  <div class="bg-ambient"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <span class="logo-icon">🏛️</span>
+        <span>AR Heritage</span>
+      </a>
+      <div class="navbar-links">
+        <a href="#gallery">Koleksi</a>
+        <a href="#how-to">Panduan</a>
+        <a href="ar.html">Mulai AR</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Augmented Reality Experience
+      </div>
+      <h1>
+        Jelajahi <span class="gradient-text">Situs Bersejarah</span> Dunia
+      </h1>
+      <p>
+        Rasakan keajaiban situs bersejarah dunia dalam bentuk model 3D.
+        Cukup scan marker dengan kamera, dan model akan muncul langsung di depan Anda.
+      </p>
+      <div class="hero-actions">
+        <a href="ar.html" class="btn btn-primary">
+          📷 Mulai AR Scanner
+        </a>
+        <a href="#how-to" class="btn btn-secondary">
+          📖 Cara Penggunaan
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section" id="gallery">
+    <div class="section-header">
+      <h2>Koleksi <span class="gradient-text">Situs Bersejarah</span></h2>
+      <p>8 situs bersejarah terkenal dari seluruh dunia dalam model 3D</p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <!-- Card 1: Ad-Deir -->
+      <div class="site-card" data-site="ad-deir">
+        <div class="card-image">
+          <img src="Assets/markers/pattern-ad_deir.png" alt="Ad-Deir Monastery" />
+          <span class="card-badge">Marker</span>
+        </div>
+        <div class="card-body">
+          <h3>Ad-Deir Monastery</h3>
+          <div class="card-location">📍 Petra, Yordania</div>
+          <p class="card-desc">Biara bersejarah yang dipahat dari batu di kota kuno Petra, salah satu Tujuh Keajaiban Dunia Baru.</p>
+        </div>
+      </div>
+
+      <!-- Card 2: Angkor Wat -->
+      <div class="site-card" data-site="angkor-wat">
+        <div class="card-image">
+          <img src="Assets/markers/pattern-angkor_wat.png" alt="Angkor Wat" />
+          <span class="card-badge">Marker</span>
+        </div>
+        <div class="card-body">
+          <h3>Angkor Wat</h3>
+          <div class="card-location">📍 Siem Reap, Kamboja</div>
+          <p class="card-desc">Kompleks candi terbesar di dunia dan simbol kebanggaan Kamboja, dibangun pada abad ke-12.</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Borobudur -->
+      <div class="site-card" data-site="borobudur">
+        <div class="card-image">
+          <img src="Assets/markers/pattern-borobudur.png" alt="Borobudur" />
+          <span class="card-badge">Marker</span>
+        </div>
+        <div class="card-body">
+          <h3>Candi Borobudur</h3>
+          <div class="card-location">📍 Magelang, Indonesia</div>
+          <p class="card-desc">Candi Buddha terbesar di dunia, dibangun pada abad ke-9 dengan 2.672 panel relief.</p>
+        </div>
+      </div>
+
+      <!-- Card 4: Chichen Itza -->
+      <div class="site-card" data-site="chichen-itza">
+        <div class="card-image">
+          <img src="Assets/markers/pattern-chichen_itza.png" alt="Chichen Itza" />
+          <span class="card-badge">Marker</span>
+        </div>
+        <div class="card-body">
+          <h3>Chichen Itza</h3>
+          <div class="card-location">📍 Yucatán, Meksiko</div>
+          <p class="card-desc">Piramida Maya yang megah, salah satu Tujuh Keajaiban Dunia Baru dengan arsitektur astronomis.</p>
+        </div>
+      </div>
+
+      <!-- Card 5: Khertvisi Fortress -->
+      <div class="site-card" data-site="khertvisi">
+        <div class="card-image">
+          <img src="Assets/markers/pattern-khervitsi_fortress.png" alt="Khertvisi Fortress" />
+          <span class="card-badge">Marker</span>
+        </div>
+        <div class="card-body">
+          <h3>Khertvisi Fortress</h3>
+          <div class="card-location">📍 Samtskhe-Javakheti, Georgia</div>
+          <p class="card-desc">Salah satu benteng tertua di Georgia yang berdiri sejak abad ke-2, terletak di lembah sungai Mtkvari.</p>
+        </div>
+      </div>
+
+      <!-- Card 6: Pyramid -->
+      <div class="site-card" data-site="pyramid">
+        <div class="card-image">
+          <img src="Assets/markers/pattern-pyramid.png" alt="Piramida Giza" />
+          <span class="card-badge">Marker</span>
+        </div>
+        <div class="card-body">
+          <h3>Piramida Giza</h3>
+          <div class="card-location">📍 Giza, Mesir</div>
+          <p class="card-desc">Satu-satunya Keajaiban Dunia Kuno yang masih berdiri, dibangun sekitar 2560 SM sebagai makam Firaun.</p>
+        </div>
+      </div>
+
+      <!-- Card 7: Taj Mahal -->
+      <div class="site-card" data-site="taj-mahal">
+        <div class="card-image">
+          <img src="Assets/markers/pattern-taj-mahal.png" alt="Taj Mahal" />
+          <span class="card-badge">Marker</span>
+        </div>
+        <div class="card-body">
+          <h3>Taj Mahal</h3>
+          <div class="card-location">📍 Agra, India</div>
+          <p class="card-desc">Mahakarya arsitektur Mughal yang dibangun sebagai simbol cinta abadi oleh Shah Jahan.</p>
+        </div>
+      </div>
+
+      <!-- Card 8: Torre Pisa -->
+      <div class="site-card" data-site="torre-pisa">
+        <div class="card-image">
+          <img src="Assets/markers/pattern-tore_piza.png" alt="Menara Pisa" />
+          <span class="card-badge">Marker</span>
+        </div>
+        <div class="card-body">
+          <h3>Menara Pisa</h3>
+          <div class="card-location">📍 Pisa, Italia</div>
+          <p class="card-desc">Menara lonceng terkenal yang miring, dibangun selama hampir 200 tahun sejak abad ke-12.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How To Section -->
+  <section class="section" id="how-to">
+    <div class="section-header">
+      <h2>Cara <span class="gradient-text">Menggunakan</span></h2>
+      <p>Mudah! Ikuti langkah-langkah berikut</p>
+    </div>
+
+    <div class="how-to-grid">
+      <div class="how-to-step">
+        <div class="step-icon">🖨️</div>
+        <div class="step-number">Langkah 1</div>
+        <h3>Cetak Marker</h3>
+        <p>Cetak atau tampilkan marker di layar lain</p>
+      </div>
+      <div class="how-to-step">
+        <div class="step-icon">📷</div>
+        <div class="step-number">Langkah 2</div>
+        <h3>Buka AR Scanner</h3>
+        <p>Klik "Mulai AR" dan izinkan akses kamera</p>
+      </div>
+      <div class="how-to-step">
+        <div class="step-icon">🎯</div>
+        <div class="step-number">Langkah 3</div>
+        <h3>Scan Marker</h3>
+        <p>Arahkan kamera ke marker yang sudah dicetak</p>
+      </div>
+      <div class="how-to-step">
+        <div class="step-icon">🏛️</div>
+        <div class="step-number">Langkah 4</div>
+        <h3>Lihat Model 3D</h3>
+        <p>Model 3D akan muncul beserta informasinya</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 AR Heritage — Augmented Reality Situs Bersejarah Dunia</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

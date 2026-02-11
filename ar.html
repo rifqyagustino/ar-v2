@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AR Scanner - Lihat model 3D situs bersejarah dunia dengan kamera Anda." />
+    <title>AR Scanner — Situs Bersejarah</title>
+
+    <!-- A-Frame & AR.js -->
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+    <!-- AR logic (must load BEFORE a-scene so component is registered) -->
+    <script src="js/ar.js"></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Override A-Frame defaults */
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .a-enter-vr {
+            display: none !important;
+        }
+
+        .a-loader-title {
+            display: none !important;
+        }
+
+        #arjs-video {
+            position: fixed !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Back button -->
+    <a href="index.html" class="ar-back-btn" id="backBtn">
+        ← Kembali
+    </a>
+
+    <!-- Scan hint -->
+    <div class="ar-scan-hint" id="scanHint">
+        <div class="scan-icon"></div>
+        Arahkan kamera ke marker
+    </div>
+
+    <!-- Info panel (appears when marker detected) -->
+    <div class="ar-info-panel" id="infoPanel">
+        <h3 id="infoTitle">—</h3>
+        <div class="info-location" id="infoLocation">📍 —</div>
+        <p id="infoDesc">—</p>
+    </div>
+
+    <!-- A-Frame AR Scene -->
+    <a-scene embedded
+        arjs="sourceType: webcam; detectionMode: mono_and_matrix; matrixCodeType: 3x3; debugUIEnabled: false;"
+        renderer="logarithmicDepthBuffer: true; colorManagement: true;" vr-mode-ui="enabled: false">
+
+        <!-- Marker 1: Ad-Deir Monastery -->
+        <a-marker id="marker-ad-deir" type="pattern" url="Assets/markers/pattern-ad_deir.patt" data-site="ad-deir"
+            smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2">
+            <a-entity gltf-model="Assets/models/ad-deir_monastery_petra_jordan.glb" normalize-model="targetSize: 0.6"
+                position="0 0 0" rotation="0 0 0"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear"></a-entity>
+        </a-marker>
+
+        <!-- Marker 2: Angkor Wat -->
+        <a-marker id="marker-angkor-wat" type="pattern" url="Assets/markers/pattern-angkor_wat.patt"
+            data-site="angkor-wat" smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2">
+            <a-entity gltf-model="Assets/models/angkor_wat.glb" normalize-model="targetSize: 0.6" position="0 0 0"
+                rotation="0 0 0"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear"></a-entity>
+        </a-marker>
+
+        <!-- Marker 3: Borobudur -->
+        <a-marker id="marker-borobudur" type="pattern" url="Assets/markers/pattern-borobudur.patt" data-site="borobudur"
+            smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2">
+            <a-entity gltf-model="Assets/models/borobudur.glb" normalize-model="targetSize: 0.6" position="0 0 0"
+                rotation="0 0 0"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear"></a-entity>
+        </a-marker>
+
+        <!-- Marker 4: Chichen Itza -->
+        <a-marker id="marker-chichen-itza" type="pattern" url="Assets/markers/pattern-chichen_itza.patt"
+            data-site="chichen-itza" smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2">
+            <a-entity gltf-model="Assets/models/chichen_itza_pyramid_3d_reconstruction.glb"
+                normalize-model="targetSize: 0.6" position="0 0 0" rotation="0 0 0"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear"></a-entity>
+        </a-marker>
+
+        <!-- Marker 5: Khertvisi Fortress -->
+        <a-marker id="marker-khertvisi" type="pattern" url="Assets/markers/pattern-khervitsi_fortress.patt"
+            data-site="khertvisi" smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2">
+            <a-entity gltf-model="Assets/models/khertvisi_fortress_-_raw_scan.glb" normalize-model="targetSize: 0.6"
+                position="0 0 0" rotation="0 0 0"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear"></a-entity>
+        </a-marker>
+
+        <!-- Marker 6: Pyramid -->
+        <a-marker id="marker-pyramid" type="pattern" url="Assets/markers/pattern-pyramid.patt" data-site="pyramid"
+            smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2">
+            <a-entity gltf-model="Assets/models/pyramid.glb" normalize-model="targetSize: 0.6" position="0 0 0"
+                rotation="0 0 0"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear"></a-entity>
+        </a-marker>
+
+        <!-- Marker 7: Taj Mahal -->
+        <a-marker id="marker-taj-mahal" type="pattern" url="Assets/markers/pattern-taj-mahal.patt" data-site="taj-mahal"
+            smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2">
+            <a-entity gltf-model="Assets/models/taj_mahal.glb" normalize-model="targetSize: 0.6" position="0 0 0"
+                rotation="0 0 0"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear"></a-entity>
+        </a-marker>
+
+        <!-- Marker 8: Torre Pisa -->
+        <a-marker id="marker-torre-pisa" type="pattern" url="Assets/markers/pattern-tore_piza.patt"
+            data-site="torre-pisa" smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2">
+            <a-entity gltf-model="Assets/models/torre_pisa.glb" normalize-model="targetSize: 0.6" position="0 0 0"
+                rotation="0 0 0"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear"></a-entity>
+        </a-marker>
+
+        <!-- Camera -->
+        <a-entity camera></a-entity>
+
+    </a-scene>
+
+</body>
+
+</html>
